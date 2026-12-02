@@ -52,6 +52,18 @@ class TextFiles(DataModule):
         from litdata import optimize
         from litdata.streaming import TokensLoader
 
+        # Jannah's code
+        # Aka it checks if there are pdfs and if so it sends it to get converted
+        from litgpt.data.pdf_to_txt_OCR import pdf_to_txt
+
+        for folder in [self.train_data_path, self.val_data_path]:
+            if folder is None:
+                continue
+            for pdf in sorted(Path(folder).glob("*.pdf")):
+                txt = pdf.with_suffix(".txt")
+                if not txt.exists():
+                    pdf_to_txt(pdf, txt)
+
         train_files = sorted(glob.glob(str(self.train_data_path / "*.txt")))
         assert len(train_files) > 0, f"No .txt files found in train data {train_files}"
 

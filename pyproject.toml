@@ -73,6 +73,11 @@ optional-dependencies.extra = [
   "uvloop>=0.2; sys_platform!='win32'",
   # litgpt.data.prepare_slimpajama.py:
   "zstandard>=0.22",
+  # PDF to Markdown/text conversion:
+    "pymupdf>=1.26.3",
+    "pymupdf4llm>=0.0.27",
+    "rapidocr",
+    "onnxruntime",
 ]
 optional-dependencies.test = [
   "einops>=0.7",
